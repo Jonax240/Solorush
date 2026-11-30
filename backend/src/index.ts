@@ -1,6 +1,7 @@
 import express from "express";
 import { config } from "dotenv";
 import cors from "cors";
+import { pool } from "./database.js";
 
 config();
 const PORT = process.env.API_PORT;
@@ -27,6 +28,16 @@ app.get("/", (req, res) => {
     },
   ]);
 });
+
+pool
+  .query("SELECT NOW()")
+  .then((result) => {
+    console.log("Connexion PostgreSQL réussie !");
+    console.log("Heure du serveur :", result.rows[0].now);
+  })
+  .catch((error) => {
+    console.error("Erreur de connexion PostgreSQL :", error);
+  });
 
 app.listen(PORT, () => {
   console.log(`API available on http://localhost:${PORT} !`);
