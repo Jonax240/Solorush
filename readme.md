@@ -181,3 +181,167 @@ _La commande de démarrage du backend sera précisée selon les scripts configur
 - [ ] Créer la table `experience_competence`.
 - [ ] Ajouter les contraintes d'intégrité référentielle.
 - [ ] Tester les relations entre les tables.
+
+### 01/12/2026
+
+#### 🗄️ Création et vérification du MPD PostgreSQL
+
+**Travail réalisé :**
+
+- Création des 7 tables :
+  - `utilisateur`
+  - `projet`
+  - `competence`
+  - `experience`
+  - `message`
+  - `projet_competence`
+  - `experience_competence`
+- Création du type ENUM `statut_projet`.
+- Mise en place des clés primaires et étrangères.
+- Création des clés primaires composites pour les tables d'association.
+- Ajout de la contrainte `CHECK` sur les dates de début et de fin des expériences.
+- Configuration des contraintes `NOT NULL`, `UNIQUE` et `DEFAULT`.
+- Mise en place de `ON DELETE CASCADE` sur les relations N:N.
+
+**Tests effectués :**
+
+- Vérification de l'existence des 7 tables.
+- Vérification des clés primaires et étrangères.
+- Vérification des contraintes et des valeurs par défaut.
+- Vérification des valeurs autorisées dans l'ENUM.
+- Test de l'intégrité référentielle avec un identifiant inexistant.
+- Test de la clé primaire composite contre les doublons.
+- Test de la suppression en cascade avec `ON DELETE CASCADE`.
+- Utilisation de transactions SQL (`BEGIN`, `ROLLBACK`) pour effectuer des tests sans conserver les suppressions.
+
+**Notions étudiées :**
+
+- Différence entre DDL et DML.
+- Différence entre `ALTER TABLE` et `UPDATE`.
+- Clés primaires, clés étrangères et intégrité référentielle.
+- Clés primaires composites.
+- Contraintes SQL et valeurs par défaut.
+- Relations plusieurs-à-plusieurs (N:N).
+- Transactions et annulation avec `ROLLBACK`.
+
+**Prochaine étape :**
+
+- Finaliser les vérifications métier de la base.
+- Reprendre le développement du backend Express.
+- Préparer les premières routes API connectées à PostgreSQL.
+
+## 📅 Journal de bord — 01/12/2026
+
+### 🗄️ 1. Finalisation du MPD PostgreSQL
+
+**Travail réalisé :**
+
+- Création et vérification des 7 tables de la base de données.
+- Vérification des clés primaires et étrangères.
+- Vérification des clés primaires composites.
+- Ajout et vérification de la contrainte `CHECK` sur les dates d'expérience.
+- Vérification des contraintes `UNIQUE` et `NOT NULL`.
+- Vérification des valeurs par défaut (`DEFAULT`).
+- Vérification du type ENUM `statut_projet` :
+  - `EN_COURS`
+  - `TERMINE`
+  - `ABANDONNE`
+
+**Tests SQL effectués :**
+
+- Test de l'intégrité référentielle avec des identifiants inexistants.
+- Test de la clé primaire composite contre les doublons.
+- Test de `ON DELETE CASCADE`.
+- Utilisation de transactions avec `BEGIN` et `ROLLBACK` pour tester les suppressions sans conserver les modifications.
+
+### ⚙️ 2. Organisation du backend Express
+
+**Travail réalisé :**
+
+- Création du dossier `config/`.
+- Déplacement de `database.ts` dans `src/config/`.
+- Création du dossier `routes/`.
+- Création de `project.routes.ts`.
+- Création du dossier `controllers/`.
+- Création de `project.controller.ts`.
+- Mise en place d'un routeur Express avec `Router()`.
+- Importation et exportation du routeur avec `export default`.
+- Intégration du routeur dans `index.ts` avec `app.use()`.
+
+**Architecture actuelle :**
+
+```text
+backend/
+└── src/
+    ├── config/
+    │   └── database.ts
+    ├── controllers/
+    │   └── project.controller.ts
+    ├── routes/
+    │   └── project.routes.ts
+    └── index.ts
+```
+
+### 🔌 3. Première route API connectée à PostgreSQL
+
+**Travail réalisé :**
+
+- Configuration du port API avec `API_PORT=3000`.
+- Distinction entre `DB_PORT` (PostgreSQL) et `API_PORT` (Express).
+- Création de la route `GET /api/projects`.
+- Création du contrôleur `getProjects`.
+- Première requête SQL depuis Express :
+
+```sql
+SELECT * FROM projet;
+```
+
+- Utilisation de `async` et `await`.
+- Récupération des résultats avec `result.rows`.
+- Envoi des données au format JSON avec `res.json()`.
+
+### 🔐 4. Gestion des permissions PostgreSQL
+
+**Problème rencontré :**
+
+Le backend rencontrait une erreur de permission lors de la lecture de la table `projet`.
+
+**Diagnostic :**
+
+- Les tables avaient été créées avec l'utilisateur `postgres`.
+- Le backend utilisait `solorush_user`.
+- L'utilisateur du backend ne disposait pas des permissions nécessaires.
+
+**Correction :**
+
+- Attribution de `USAGE` sur le schéma `public`.
+- Attribution des droits `SELECT`, `INSERT`, `UPDATE` et `DELETE` sur les tables existantes.
+- Attribution des droits nécessaires sur les séquences.
+- Attribution de `USAGE` sur le type ENUM `statut_projet`.
+
+### 📚 5. Notions étudiées
+
+- Différence entre DDL et DML.
+- `ALTER TABLE` et `UPDATE`.
+- Clés primaires, étrangères et composites.
+- Intégrité référentielle.
+- Contraintes SQL et valeurs par défaut.
+- Relations plusieurs-à-plusieurs.
+- Transactions SQL et `ROLLBACK`.
+- Architecture modulaire avec Express.
+- `Router()` et `app.use()`.
+- `export default` et `import`.
+- Séparation Routes / Controllers.
+- `Request` et `Response`.
+- `async` / `await` et Promises.
+- Communication entre Express et PostgreSQL.
+- Permissions et privilèges PostgreSQL.
+
+### 🚀 Prochaines étapes
+
+- Finaliser et tester la route `GET /api/projects`.
+- Ajouter une gestion des erreurs avec `try/catch`.
+- Développer les autres routes et contrôleurs.
+- Mettre en place les opérations CRUD.
+- Connecter progressivement le frontend React à l'API.
+- Préparer les premières fonctionnalités d'administration du portfolio.

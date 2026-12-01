@@ -1,12 +1,14 @@
 import express from "express";
 import { config } from "dotenv";
 import cors from "cors";
-import { pool } from "./database.js";
+import { pool } from "./config/database.js";
+import projectRouter from "./routes/project.routes.js";
 
 config();
 const PORT = process.env.API_PORT;
 const app = express();
 app.use(cors());
+app.use("/api/projects", projectRouter);
 
 app.get("/", (req, res) => {
   res.json([
