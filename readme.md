@@ -4,7 +4,7 @@
 
 SoloRush est un projet de portfolio Full Stack visant à développer une application web avec React et TypeScript côté frontend, et Node.js avec Express côté backend.
 
-Ce projet permet de mettre en pratique les compétences acquises en développement web, en conception d'API et en gestion de bases de données.
+Ce projet permet de mettre en pratique les compétences acquises en développement web, en conception d'API REST et en gestion de bases de données relationnelles.
 
 ## 🛠️ Technologies utilisées
 
@@ -14,15 +14,22 @@ Ce projet permet de mettre en pratique les compétences acquises en développeme
 - TypeScript
 - Vite
 - Tailwind CSS v4
+- Font Awesome 6.4.0
 
 ### Backend
 
 - Node.js
 - Express
+- TypeScript
+- PostgreSQL
+- `pg` (node-postgres)
 
-### Base de données
+### Outils
 
-- À définir
+- Visual Studio Code
+- Git et GitHub
+- Sqlectron
+- Thunder Client
 
 ## 📂 Architecture du projet
 
@@ -36,6 +43,14 @@ SoloRush/
 │       ├── main.tsx
 │       └── index.css
 ├── backend/
+│   └── src/
+│       ├── config/
+│       │   └── database.ts
+│       ├── controllers/
+│       │   └── project.controller.ts
+│       ├── routes/
+│       │   └── project.routes.ts
+│       └── index.ts
 ├── .gitignore
 └── README.md
 ```
@@ -47,6 +62,7 @@ SoloRush/
 - Node.js
 - npm
 - Git
+- PostgreSQL
 
 ### Frontend
 
@@ -61,48 +77,94 @@ npm run dev
 ```bash
 cd backend
 npm install
+npm run dev
 ```
 
-_La commande de démarrage du backend sera précisée selon les scripts configurés dans son `package.json`._
+Le backend utilise un fichier `.env` pour sa configuration.
+
+Variables d'environnement nécessaires :
+
+```env
+API_PORT=3000
+
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=solorush
+DB_USER=solorush_user
+DB_PASSWORD=your_password
+```
+
+**Attention :** le fichier `.env` ne doit jamais être envoyé sur GitHub.
+
+## 🔌 API REST
+
+Les routes liées aux projets sont accessibles depuis `/api/projects`.
+
+| Méthode | Endpoint            | Description                | Statut                       |
+| ------- | ------------------- | -------------------------- | ---------------------------- |
+| GET     | `/api/projects`     | Récupérer tous les projets | Implémenté et testé          |
+| POST    | `/api/projects`     | Créer un projet            | Implémenté et testé          |
+| PUT     | `/api/projects/:id` | Modifier un projet         | Implémenté et testé          |
+| DELETE  | `/api/projects/:id` | Supprimer un projet        | Implémenté, test à effectuer |
+
+Les réponses utilisent le format JSON et les codes HTTP adaptés (`200`, `201`, `400`, `404`, `500`).
 
 ## 📈 Avancement du projet
 
 ### Initialisation
 
-- [x] Création du README
-- [x] Initialisation du frontend React + TypeScript
-- [x] Initialisation du backend Express
-- [x] Configuration de Tailwind CSS v4
+- [x] Création du README.
+- [x] Initialisation du frontend React + TypeScript.
+- [x] Initialisation du backend Express.
+- [x] Configuration de Tailwind CSS v4.
 - [x] Restauration de Font Awesome 6.4.0 via CDN.
-- [x] Migration de l'ancien portfolio
-- [x] Initialiser une BDD
-  - [x] Créer un utilisateur PostgreSQL
-  - [x] Créer la base de données SoloRush
+- [x] Migration de l'ancien portfolio.
+- [x] Initialisation de la base de données.
+  - [x] Création d'un utilisateur PostgreSQL.
+  - [x] Création de la base de données SoloRush.
+
+### Base de données
+
+- [x] Conception du MCD.
+- [x] Élaboration du MLD.
+- [x] Création du MPD.
+- [x] Création des 7 tables.
+- [x] Mise en place des clés primaires et étrangères.
+- [x] Création des clés primaires composites.
+- [x] Configuration des contraintes d'intégrité.
+- [x] Configuration des valeurs par défaut et du type ENUM.
+- [x] Vérification des relations et des contraintes.
 
 ### Backend
 
-- [x] Initialisation du serveur Express
-- [x] Création de la route d'accueil GET `/`
-- [x] Installation et configuration de PostgreSQL
-- [x] Connexion du backend à la base de données
-- [ ] Création des tables
-- [ ] Développement des routes de l'API
-- [ ] Connexion à la base de données
-- [ ] Création du modèle de données
+- [x] Initialisation du serveur Express.
+- [x] Création de la route d'accueil GET `/`.
+- [x] Installation et configuration de PostgreSQL.
+- [x] Connexion du backend à la base de données.
+- [x] Organisation du backend (config, routes, controllers).
+- [x] Création du contrôleur des projets.
+- [x] Implémentation de l'opération GET.
+- [x] Implémentation de l'opération POST.
+- [x] Implémentation de l'opération PUT.
+- [x] Implémentation de l'opération DELETE.
+- [x] Tests des opérations GET, POST et PUT.
+- [ ] Test de l'opération DELETE.
+- [ ] Validation complète des données reçues par l'API.
+- [ ] Connexion du frontend React à l'API.
 
 ### Gestion de projet
 
-- [ ] Création du Product Backlog
-- [ ] Création du Sprint Backlog
+- [ ] Création du Product Backlog.
+- [ ] Création du Sprint Backlog.
 
 ## 📝 Journal de bord
 
-### 23/11/2026
+### 23/11/2026 — Initialisation
 
 - Initialisation du frontend React + TypeScript.
 - Initialisation du backend Express.
 
-### 24/11/2026
+### 24/11/2026 — Configuration et migration React vers TypeScript
 
 **Configuration**
 
@@ -130,7 +192,7 @@ _La commande de démarrage du backend sera précisée selon les scripts configur
 
 **Bilan : migration des six composants terminée.**
 
-### 26/11/2026
+### 26/11/2026 — Configuration PostgreSQL
 
 - Création de la base de données PostgreSQL `solorush`.
 - Création du rôle `solorush_user`.
@@ -138,9 +200,9 @@ _La commande de démarrage du backend sera précisée selon les scripts configur
 - Configuration du Pool de connexions.
 - Première connexion PostgreSQL réussie depuis le backend.
 
-### 30/11/2026 — Conception de la base de données et PostgreSQL
+### 30/11/2026 — Conception de la base de données
 
-#### Conception
+**Conception**
 
 - Définition des besoins de la base de données SoloRush.
 - Élaboration du MCD avec les entités :
@@ -153,10 +215,10 @@ _La commande de démarrage du backend sera précisée selon les scripts configur
   - `PROJET_COMPETENCE`
   - `EXPERIENCE_COMPETENCE`
 - Définition des cardinalités et des règles de gestion.
-- Élaboration d'une première version du MLD.
+- Élaboration du MLD.
 - Définition des contraintes et choix des types PostgreSQL pour le MPD.
 
-#### PostgreSQL
+**Premières créations PostgreSQL**
 
 - Création de la table `utilisateur`.
 - Création du type ENUM `statut_projet`.
@@ -164,7 +226,7 @@ _La commande de démarrage du backend sera précisée selon les scripts configur
 - Création de la table `competence`.
 - Vérification de la création des tables avec Sqlectron.
 
-#### Décisions techniques
+**Décisions techniques**
 
 - Utilisation de clés primaires et étrangères.
 - Utilisation de clés primaires composées pour les tables d'association.
@@ -173,22 +235,13 @@ _La commande de démarrage du backend sera précisée selon les scripts configur
 - Archivage des messages plutôt que leur suppression immédiate.
 - Mise en place prévue d'une limitation anti-spam de 5 minutes entre deux messages d'une même adresse e-mail.
 
-#### Prochaines étapes
+### 01/12/2026 — Finalisation du MPD et organisation du backend
 
-- [ ] Créer la table `experience`.
-- [ ] Créer la table `message`.
-- [ ] Créer la table `projet_competence`.
-- [ ] Créer la table `experience_competence`.
-- [ ] Ajouter les contraintes d'intégrité référentielle.
-- [ ] Tester les relations entre les tables.
-
-### 01/12/2026
-
-#### 🗄️ Création et vérification du MPD PostgreSQL
+#### 🗄️ 1. Finalisation du MPD PostgreSQL
 
 **Travail réalisé :**
 
-- Création des 7 tables :
+- Création et vérification des 7 tables :
   - `utilisateur`
   - `projet`
   - `competence`
@@ -196,50 +249,9 @@ _La commande de démarrage du backend sera précisée selon les scripts configur
   - `message`
   - `projet_competence`
   - `experience_competence`
-- Création du type ENUM `statut_projet`.
-- Mise en place des clés primaires et étrangères.
-- Création des clés primaires composites pour les tables d'association.
-- Ajout de la contrainte `CHECK` sur les dates de début et de fin des expériences.
-- Configuration des contraintes `NOT NULL`, `UNIQUE` et `DEFAULT`.
-- Mise en place de `ON DELETE CASCADE` sur les relations N:N.
-
-**Tests effectués :**
-
-- Vérification de l'existence des 7 tables.
-- Vérification des clés primaires et étrangères.
-- Vérification des contraintes et des valeurs par défaut.
-- Vérification des valeurs autorisées dans l'ENUM.
-- Test de l'intégrité référentielle avec un identifiant inexistant.
-- Test de la clé primaire composite contre les doublons.
-- Test de la suppression en cascade avec `ON DELETE CASCADE`.
-- Utilisation de transactions SQL (`BEGIN`, `ROLLBACK`) pour effectuer des tests sans conserver les suppressions.
-
-**Notions étudiées :**
-
-- Différence entre DDL et DML.
-- Différence entre `ALTER TABLE` et `UPDATE`.
-- Clés primaires, clés étrangères et intégrité référentielle.
-- Clés primaires composites.
-- Contraintes SQL et valeurs par défaut.
-- Relations plusieurs-à-plusieurs (N:N).
-- Transactions et annulation avec `ROLLBACK`.
-
-**Prochaine étape :**
-
-- Finaliser les vérifications métier de la base.
-- Reprendre le développement du backend Express.
-- Préparer les premières routes API connectées à PostgreSQL.
-
-## 📅 Journal de bord — 01/12/2026
-
-### 🗄️ 1. Finalisation du MPD PostgreSQL
-
-**Travail réalisé :**
-
-- Création et vérification des 7 tables de la base de données.
 - Vérification des clés primaires et étrangères.
 - Vérification des clés primaires composites.
-- Ajout et vérification de la contrainte `CHECK` sur les dates d'expérience.
+- Ajout de la contrainte `CHECK` sur les dates de début et de fin des expériences.
 - Vérification des contraintes `UNIQUE` et `NOT NULL`.
 - Vérification des valeurs par défaut (`DEFAULT`).
 - Vérification du type ENUM `statut_projet` :
@@ -254,7 +266,7 @@ _La commande de démarrage du backend sera précisée selon les scripts configur
 - Test de `ON DELETE CASCADE`.
 - Utilisation de transactions avec `BEGIN` et `ROLLBACK` pour tester les suppressions sans conserver les modifications.
 
-### ⚙️ 2. Organisation du backend Express
+#### ⚙️ 2. Organisation du backend Express
 
 **Travail réalisé :**
 
@@ -268,21 +280,7 @@ _La commande de démarrage du backend sera précisée selon les scripts configur
 - Importation et exportation du routeur avec `export default`.
 - Intégration du routeur dans `index.ts` avec `app.use()`.
 
-**Architecture actuelle :**
-
-```text
-backend/
-└── src/
-    ├── config/
-    │   └── database.ts
-    ├── controllers/
-    │   └── project.controller.ts
-    ├── routes/
-    │   └── project.routes.ts
-    └── index.ts
-```
-
-### 🔌 3. Première route API connectée à PostgreSQL
+#### 🔌 3. Première route API connectée à PostgreSQL
 
 **Travail réalisé :**
 
@@ -300,7 +298,7 @@ SELECT * FROM projet;
 - Récupération des résultats avec `result.rows`.
 - Envoi des données au format JSON avec `res.json()`.
 
-### 🔐 4. Gestion des permissions PostgreSQL
+#### 🔐 4. Gestion des permissions PostgreSQL
 
 **Problème rencontré :**
 
@@ -319,7 +317,7 @@ Le backend rencontrait une erreur de permission lors de la lecture de la table `
 - Attribution des droits nécessaires sur les séquences.
 - Attribution de `USAGE` sur le type ENUM `statut_projet`.
 
-### 📚 5. Notions étudiées
+#### 📚 5. Notions étudiées
 
 - Différence entre DDL et DML.
 - `ALTER TABLE` et `UPDATE`.
@@ -337,11 +335,79 @@ Le backend rencontrait une erreur de permission lors de la lecture de la table `
 - Communication entre Express et PostgreSQL.
 - Permissions et privilèges PostgreSQL.
 
-### 🚀 Prochaines étapes
+### 02/12/2026 — Développement de l'API REST et opérations CRUD
 
-- Finaliser et tester la route `GET /api/projects`.
-- Ajouter une gestion des erreurs avec `try/catch`.
-- Développer les autres routes et contrôleurs.
-- Mettre en place les opérations CRUD.
-- Connecter progressivement le frontend React à l'API.
-- Préparer les premières fonctionnalités d'administration du portfolio.
+#### ⚙️ 1. Développement des contrôleurs
+
+**Travail réalisé :**
+
+- Création et développement du contrôleur `project.controller.ts`.
+- Implémentation de `getProjects` pour récupérer les projets depuis PostgreSQL.
+- Implémentation de `createProject` pour créer un projet.
+- Implémentation de `updateProject` pour modifier un projet.
+- Implémentation de `deleteProject` pour supprimer un projet.
+
+#### 🔌 2. Mise en place des opérations CRUD
+
+| Opération | Méthode HTTP | Description              |
+| --------- | ------------ | ------------------------ |
+| Create    | POST         | Création d'un projet     |
+| Read      | GET          | Récupération des projets |
+| Update    | PUT          | Modification d'un projet |
+| Delete    | DELETE       | Suppression d'un projet  |
+
+**Notions et techniques mises en pratique :**
+
+- Utilisation de requêtes SQL paramétrées (`$1`, `$2`, `$3`...) pour limiter les risques d'injection SQL.
+- Utilisation de `RETURNING *` pour récupérer les données après une insertion, une modification ou une suppression.
+- Utilisation de `async` et `await` pour gérer les requêtes asynchrones.
+- Gestion des erreurs avec `try/catch`.
+- Vérification de l'existence d'un projet avec `result.rowCount`.
+- Gestion des réponses HTTP :
+  - `200 OK`
+  - `201 Created`
+  - `400 Bad Request`
+  - `404 Not Found`
+  - `500 Internal Server Error`
+- Configuration du middleware `express.json()` pour lire les requêtes JSON.
+- Séparation des routes et des contrôleurs.
+
+#### 🧪 3. Tests avec Thunder Client
+
+- Installation et prise en main de Thunder Client.
+- Test de `GET /api/projects`.
+- Test de `POST /api/projects` avec création d'un projet.
+- Vérification de la persistance des données dans PostgreSQL.
+- Test de `PUT /api/projects/:id`.
+- Vérification de la réponse `404` lorsqu'un projet est introuvable.
+
+**État des tests :**
+
+- GET : validé.
+- POST : validé.
+- PUT : validé.
+- DELETE : implémenté, test restant à effectuer.
+
+#### 📚 4. Notions étudiées
+
+- Architecture d'une API REST.
+- Opérations CRUD.
+- Méthodes HTTP et codes de statut.
+- Requêtes SQL paramétrées.
+- `INSERT`, `SELECT`, `UPDATE` et `DELETE`.
+- Clause `RETURNING`.
+- Gestion des erreurs et des réponses HTTP.
+- Validation des données reçues dans `req.body`.
+- Récupération des paramètres d'URL avec `req.params`.
+- Utilisation de Thunder Client pour tester une API.
+
+**Bilan : les quatre opérations CRUD sont implémentées dans le backend. Les tests de suppression restent à effectuer.**
+
+#### 🚀 Prochaines étapes
+
+- [ ] Tester l'opération DELETE avec Thunder Client.
+- [ ] Renforcer la validation des données reçues par l'API.
+- [ ] Connecter le frontend React à l'API.
+- [ ] Récupérer dynamiquement les projets depuis PostgreSQL.
+- [ ] Développer les fonctionnalités d'administration du portfolio.
+- [ ] Finaliser le Product Backlog et le Sprint Backlog.

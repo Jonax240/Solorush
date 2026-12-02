@@ -8,6 +8,8 @@ config();
 const PORT = process.env.API_PORT;
 const app = express();
 app.use(cors());
+app.use(express.json());
+
 app.use("/api/projects", projectRouter);
 
 app.get("/", (req, res) => {
