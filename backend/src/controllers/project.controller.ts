@@ -6,12 +6,27 @@ export const getProjects = async (
   res: Response,
 ): Promise<void> => {
   try {
-    const result = await pool.query("SELECT * FROM projet");
+    const result = await pool.query(`
+      SELECT
+        p.*,
+        COALESCE(
+          JSON_AGG(c.nom) FILTER (
+            WHERE c.id_competence IS NOT NULL
+          ),
+          '[]'::json
+        ) AS tags
+      FROM projet p
+      LEFT JOIN projet_competence pc
+        ON p.id_projet = pc.id_projet
+      LEFT JOIN competence c
+        ON pc.id_competence = c.id_competence
+      GROUP BY p.id_projet
+      ORDER BY p.id_projet;
+    `);
 
     res.status(200).json(result.rows);
   } catch (error: unknown) {
     console.error("Erreur lors de la récupération des projets :", error);
-
     res.status(500).json({
       message: "Erreur interne du serveur",
     });

@@ -4,6 +4,7 @@ import Journey from "./components/Journey";
 import Skills from "./components/Skills";
 import Project from "./components/Project";
 import Contact from "./components/Contact";
+import ProjectList from "./components/ProjectList";
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
       <Skills />
       <Project />
       <Contact />
+      <ProjectList />
 
       <footer className="py-8 border-t border-gray-200 dark:border-gray-800 text-center text-sm text-gray-500">
         <p>
